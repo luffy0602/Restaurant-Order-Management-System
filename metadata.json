@@ -1,0 +1,6 @@
+{
+  "name": "KitchenSync POS",
+  "description": "Tactile restaurant point-of-sale, kitchen display system, and billing workstation for dine-in and takeaway service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

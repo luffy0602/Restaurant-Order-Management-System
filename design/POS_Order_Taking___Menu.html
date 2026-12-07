@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenSync POS - Order Taking</title>
+<!-- Google Fonts: Space Grotesk & Work Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#370e00",
+            "primary-fixed-dim": "#ffb599",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#faf8ff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "tertiary-container": "#a36700",
+            "inverse-primary": "#ffb599",
+            "surface-tint": "#a73a00",
+            "outline": "#8e7166",
+            "outline-variant": "#e2bfb2",
+            "surface-container-low": "#f2f3ff",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary": "#825100",
+            "on-secondary-fixed": "#111c2d",
+            "inverse-on-surface": "#eef0ff",
+            "surface-dim": "#d2d9f4",
+            "on-tertiary-container": "#fffbff",
+            "primary-container": "#cc4900",
+            "secondary-fixed-dim": "#bcc7de",
+            "primary": "#a33900",
+            "on-secondary": "#ffffff",
+            "surface-container-high": "#e2e7ff",
+            "on-primary-fixed-variant": "#7f2b00",
+            "inverse-surface": "#283044",
+            "background": "#faf8ff",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "surface-container": "#eaedff",
+            "secondary-fixed": "#d8e3fb",
+            "on-tertiary-fixed": "#2a1700",
+            "on-primary-container": "#fffbff",
+            "primary-fixed": "#ffdbce",
+            "on-error": "#ffffff",
+            "surface-bright": "#faf8ff",
+            "on-surface-variant": "#5a4138",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#3c475a",
+            "on-background": "#131b2e",
+            "surface-container-highest": "#dae2fd",
+            "secondary-container": "#d5e0f8",
+            "surface-variant": "#dae2fd",
+            "secondary": "#545f73",
+            "on-error-container": "#93000a",
+            "on-surface": "#131b2e",
+            "on-secondary-container": "#586377",
+            "tertiary-fixed-dim": "#ffb95f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "margin-desktop": "2rem",
+            "gutter-tablet": "1.25rem",
+            "space-lg": "1.5rem",
+            "margin-tablet": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "title-sm": ["Work Sans"],
+            "label-sm": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "body-md": ["Work Sans"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "body-sm": ["Work Sans"],
+            "title-md": ["Work Sans"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-lg": ["Work Sans"],
+            "display-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "title-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "display-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    /* Hide scrollbars for slick mobile touch strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+<div class="min-h-screen flex flex-col justify-between max-w-md mx-auto bg-surface-container-lowest shadow-sm relative pb-44">
+<!-- TopAppBar from Shared Components Specification -->
+<header class="bg-surface sticky top-0 z-40 shadow-sm border-b border-outline-variant flex justify-between items-center w-full px-space-md py-space-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Leading Avatar / Staff Badge -->
+<div class="flex items-center gap-space-xs bg-primary-fixed text-on-primary-fixed py-0.5 px-2 rounded-full border border-primary/20">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md">Alex (Staff)</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight leading-none">KitchenSync POS</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">Table T-04 • Dine-In</span>
+</div>
+</div>
+<!-- Trailing Notification Icon -->
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container hover:bg-surface-container text-on-surface active:scale-95 transition-transform duration-150 relative">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span>
+</button>
+</header>
+<!-- Operational Search Bar & Status Row -->
+<div class="px-space-md pt-space-md">
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3 text-secondary" data-icon="search">search</span>
+<input class="w-full h-11 pl-10 pr-10 bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary rounded-xl font-body-md text-body-md text-on-surface placeholder:text-secondary placeholder:font-body-sm transition-all outline-none" id="menuSearch" placeholder="Search dishes, drinks, codes..." type="text"/>
+<button class="absolute right-2 p-1.5 rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="qr_code_scanner">qr_code_scanner</span>
+</button>
+</div>
+</div>
+<!-- Category Filter Chips -->
+<nav aria-label="Menu Categories" class="px-space-md py-space-sm flex gap-space-xs overflow-x-auto no-scrollbar">
+<button class="category-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-primary text-on-primary shadow-sm whitespace-nowrap active:scale-95 transition-all" data-category="All">
+        All Items
+      </button>
+<button class="category-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap active:scale-95 transition-all" data-category="Starters">
+        Starters
+      </button>
+<button class="category-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap active:scale-95 transition-all" data-category="Main Course">
+        Main Course
+      </button>
+<button class="category-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap active:scale-95 transition-all" data-category="Desserts">
+        Desserts
+      </button>
+<button class="category-chip px-3 py-1.5 rounded-xl font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap active:scale-95 transition-all" data-category="Beverages">
+        Beverages
+      </button>
+</nav>
+<!-- Shift Highlights / KDS Quick Banner -->
+<div class="px-space-md pb-space-xs">
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-xl border border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">KITCHEN PREP LOAD: NORMAL (12m AVG)</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">14 Active KDS</span>
+</div>
+</div>
+<!-- Food Items Grid (Bento/Card Tactile Layout) -->
+<main class="px-space-md grid grid-cols-1 gap-space-sm flex-1">
+<!-- Item 1: Paneer Tikka -->
+<article class="food-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm shadow-sm flex gap-space-sm items-center hover:border-primary transition-colors" data-category="Starters" data-name="Paneer Tikka" data-price="240">
+<div class="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Gourmet chargrilled paneer tikka cubes marinated in vibrant orange tandoori spices, served on a modern dark plate with fresh mint chutney drops and coriander garnish, warm restaurant tabletop lighting, commercial culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_OlHzAISD4zsgU_W3H2MxZF_vzWaQ2MGUwQqIEiPrNiwUeKVHJwYrD9jIK__sjZRdW1Jn4OXoXJALwUz959SoBZGA5yN4XphD64IaO5tpadlaznd4lbWNkUMaQkAa0uSRwocQ-21NGbdsxr1iJdEw2y9qo1ITgyFqLvi8w3FFRITbTS0487MNwWkH527eQPzg2UH5_KhMfFXH6JBxnDM1_HlslcuUseSSR8mKoPhAZMb1jXzm9vTc"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded border border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="font-headline-sm text-title-sm text-on-surface truncate">Paneer Tikka</h2>
+<p class="font-body-sm text-body-sm text-secondary truncate">Smoky tandoori cottage cheese, bell peppers</p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹240</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-1.5 py-0.5 rounded">Tandoor Station</span>
+<div class="flex items-center gap-2 bg-surface-container-low px-1.5 py-1 rounded-lg border border-outline-variant">
+<button class="qty-btn decrement w-6 h-6 flex items-center justify-center rounded bg-surface-container-lowest text-on-surface active:scale-90 font-label-md">-</button>
+<span class="qty-count font-label-md text-label-md w-4 text-center">1</span>
+<button class="qty-btn increment w-6 h-6 flex items-center justify-center rounded bg-primary text-on-primary active:scale-90 font-label-md">+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 2: Butter Chicken -->
+<article class="food-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm shadow-sm flex gap-space-sm items-center hover:border-primary transition-colors" data-category="Main Course" data-name="Butter Chicken" data-price="380">
+<div class="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Rich velvety butter chicken curry in a copper serving handi with a delicate swirl of fresh dairy cream, warm ember tones, rustic wooden table surface, aromatic spices and cilantro in the background under soft dining ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5IgMPXK-Uml5ZwSFg35sdOl32F3M9K8TyD_ghH8UPA9PBv4hC4eknJYb0GYQSC9v1pBzdu_o5in5zgsBDqaXop2a5Y2KJ3yjqBohOFaXV1t6DzF_tRBF8-KCsxzfdnZ8lSbzWC_xAjb45T8E8sIne5MUzyfIMlImKXl9xAtKqXxKvthS93iUk9C19pooiAlJiG72gpB-6XliLk_fUA4PJ5J97_kO5iW23hKTMNbFfhX4QgejaIb7L"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded border border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="font-headline-sm text-title-sm text-on-surface truncate">Butter Chicken</h2>
+<p class="font-body-sm text-body-sm text-secondary truncate">Tender chicken in slow-cooked tomato makhani</p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹380</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container px-1.5 py-0.5 rounded">Chef's Choice</span>
+<div class="flex items-center gap-2 bg-surface-container-low px-1.5 py-1 rounded-lg border border-outline-variant">
+<button class="qty-btn decrement w-6 h-6 flex items-center justify-center rounded bg-surface-container-lowest text-on-surface active:scale-90 font-label-md">-</button>
+<span class="qty-count font-label-md text-label-md w-4 text-center">1</span>
+<button class="qty-btn increment w-6 h-6 flex items-center justify-center rounded bg-primary text-on-primary active:scale-90 font-label-md">+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 3: Garlic Naan -->
+<article class="food-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm shadow-sm flex gap-space-sm items-center hover:border-primary transition-colors" data-category="Main Course" data-name="Garlic Naan" data-price="60">
+<div class="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Crisp clay-oven baked garlic naan flatbread brushed with sparkling melted butter and freshly minced garlic and parsley, golden blisters on bread surface, shot close-up with soft cinematic side light in an authentic kitchen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMsqPNAPzs2AskbGe0eJW8ZCsOvOJrARn3u8uJ0nY6xKOPseSZuej_505QS1vsUMc78ymNe6Bo8vavEMmvO01FyQWuzw2r2J4LrZkuWNAwE4EhdevEYxS13j1XpXQs_NNK4paL0cHRkwunw-ivRGK-3pJVKNDUYoraLmVap1zzyYtrCiDOoU0NS794WWZn6jDgVXPpsUlj4ED6Zl-n1mTGUtHmvAMwDk9gDPlU_N7tdYgSl8vKj6Ye"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded border border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="font-headline-sm text-title-sm text-on-surface truncate">Garlic Naan</h2>
+<p class="font-body-sm text-body-sm text-secondary truncate">Fresh from clay oven with garlic butter glaze</p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹60</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-1.5 py-0.5 rounded">Tandoor Station</span>
+<div class="flex items-center gap-2 bg-surface-container-low px-1.5 py-1 rounded-lg border border-outline-variant">
+<button class="qty-btn decrement w-6 h-6 flex items-center justify-center rounded bg-surface-container-lowest text-on-surface active:scale-90 font-label-md">-</button>
+<span class="qty-count font-label-md text-label-md w-4 text-center">1</span>
+<button class="qty-btn increment w-6 h-6 flex items-center justify-center rounded bg-primary text-on-primary active:scale-90 font-label-md">+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Item 4: Biryani Bowl -->
+<article class="food-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm shadow-sm flex gap-space-sm items-center hover:border-primary transition-colors" data-category="Main Course" data-name="Biryani Bowl" data-price="320">
+<div class="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Aromatic royal Dum biryani bowl loaded with long-grain saffron basmati rice, caramelized onions, fried cashews, and fresh mint sprigs, served in an earthy terracotta dish with studio spotlight emphasizing texture and vibrant warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS6YLQdZG6ddxG4XuO5YZxlD5whUcD0BM7W33ZqmYsHrYimQmefNgH0e3n_iclyaIbaPWxgsBZRGaYWgeiPiA0LoLOYxD-C64cKXBuVYP3UmVsbDzyaEHaWcGnffp07ieut2D3oWXQ6Y7Z2KLbk7PlBsod-au36gieiqBe7-uzU0XRyd-tZ5UVaNp7Sd6VYcMFTeRwYwA9KoYA6_cmewopc02psCxyjzhFOebkMVtDCPqlXR2416UE"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded border border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="font-headline-sm text-title-sm text-on-surface truncate">Biryani Bowl</h2>
+<p class="font-body-sm text-body-sm text-secondary truncate">Fragrant dum spiced basmati with raita cup</p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹320</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed px-1.5 py-0.5 rounded">Dum Specialist</span>
+<button class="add-btn px-3 py-1 bg-surface-container text-primary hover:bg-primary hover:text-on-primary rounded-lg font-label-md text-label-md transition-all active:scale-95 flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add
+            </button>
+</div>
+</div>
+</article>
+<!-- Item 5: Gulab Jamun -->
+<article class="food-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm shadow-sm flex gap-space-sm items-center hover:border-primary transition-colors" data-category="Desserts" data-name="Gulab Jamun" data-price="120">
+<div class="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Two soft golden-brown gulab jamun soaked in glistening cardamom rose sugar syrup, presented in a minimal bone china bowl garnished with crushed pistachios, delicate warm rim lighting, premium restaurant dessert styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_uK51C3NpT5FPIJC7l4nTtVM2zsXZkzB1jGuBl4dIm0DwKokrXImQMAYtiMVlCoSym_tgPqlqrEaFhgDNXQBrCHKM53GkRc0apppY8x8D0K0FCYhDh5kEltbfH-JPGDAr1my3gOVBhjwX1bLTF-g6TznrQSpJd3AJHtsevR8Z2iKpab7hkOB2L8Y4WN62u00dChyfMsYnue311Oal-M8dveblO6KxNr9GoziTTIPnQEU7cAOUl7B1"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded border border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="font-headline-sm text-title-sm text-on-surface truncate">Gulab Jamun</h2>
+<p class="font-body-sm text-body-sm text-secondary truncate">Warm khoya dumplings in saffron syrup (2 pcs)</p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹120</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-1.5 py-0.5 rounded">Pantry Section</span>
+<button class="add-btn px-3 py-1 bg-surface-container text-primary hover:bg-primary hover:text-on-primary rounded-lg font-label-md text-label-md transition-all active:scale-95 flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add
+            </button>
+</div>
+</div>
+</article>
+<!-- Item 6: Mango Lassi -->
+<article class="food-item bg-surface-container-lowest border border-outline-variant rounded-xl p-space-sm shadow-sm flex gap-space-sm items-center hover:border-primary transition-colors" data-category="Beverages" data-name="Mango Lassi" data-price="90">
+<div class="relative w-20 h-20 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Chilled creamy mango lassi in a tall faceted glass with fresh mango puree streaks, topped with saffron strands and slivered almonds, bright natural ambient light, crisp light-mode beverage photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt6S1rd3wWR2dDZevG_xvVNqQPXL9Od67gGa_Yu52on54A2SFbk8viOrtoNTVt41bd-HJ5gTeX1OX5vVNMkQe2jsjtPpcYcuxEl_rWM7ub50oUJnMUcuVSfYFKPZBsZRKqVOBb_DZ3VYW5cQfadXXKpNOaJosQgweLqP3sZ3_JekGjFER51a_IahIbxZAB8JdrE8fsvpxZDRHwV4mr-PyefZbfAP6LwOGZNoBRrJBYqK2fRtwpbV8B"/>
+<span class="absolute top-1 left-1 bg-surface-container-lowest/90 px-1 py-0.5 rounded border border-outline-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<div>
+<h2 class="font-headline-sm text-title-sm text-on-surface truncate">Mango Lassi</h2>
+<p class="font-body-sm text-body-sm text-secondary truncate">Alphonso mango churned with thick sweetened curd</p>
+</div>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹90</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-surface-container">
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-1.5 py-0.5 rounded">Cold Beverage Bar</span>
+<button class="add-btn px-3 py-1 bg-surface-container text-primary hover:bg-primary hover:text-on-primary rounded-lg font-label-md text-label-md transition-all active:scale-95 flex items-center gap-1 border border-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add
+            </button>
+</div>
+</div>
+</article>
+</main>
+<!-- Floating Operational Cart & Bill Drawer Sheet -->
+<aside class="fixed bottom-16 left-0 right-0 max-w-md mx-auto z-40 px-space-sm">
+<div class="bg-inverse-surface text-inverse-on-surface rounded-2xl shadow-xl border border-secondary p-space-sm transition-all">
+<!-- Collapsible Bill Breakdown Summary -->
+<div class="hidden pb-2 mb-2 border-b border-secondary/40 font-body-sm" id="breakdownDrawer">
+<div class="flex justify-between py-0.5 text-secondary-fixed-dim">
+<span>Subtotal (3 Items)</span>
+<span class="font-bold">₹680</span>
+</div>
+<div class="flex justify-between py-0.5 text-secondary-fixed-dim">
+<span>Restaurant GST (5%)</span>
+<span class="font-bold">₹34</span>
+</div>
+<div class="flex justify-between pt-1 text-surface font-title-sm border-t border-secondary/30">
+<span>Net Payable Total</span>
+<span class="text-primary-fixed font-bold">₹714</span>
+</div>
+</div>
+<!-- Main Docked Action Strip -->
+<div class="flex items-center justify-between gap-space-sm">
+<button class="flex flex-col text-left group" id="toggleBreakdownBtn">
+<div class="flex items-center gap-1 text-primary-fixed font-label-md text-label-md">
+<span>Order #1042: 3 Items</span>
+<span class="material-symbols-outlined text-sm transition-transform duration-200" data-icon="expand_less" id="drawerChevron">expand_less</span>
+</div>
+<div class="font-headline-sm text-headline-sm font-bold text-inverse-on-surface leading-tight">
+              Total: ₹680 <span class="font-body-sm text-body-sm text-secondary-fixed-dim font-normal">(+₹34 Tax)</span>
+</div>
+</button>
+<!-- Primary Operational CTA Button (48px Touch) -->
+<button class="h-12 px-4 bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-label-lg rounded-xl flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform duration-150 shrink-0">
+<span>Proceed to Kitchen Ticket</span>
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- BottomNavBar from Shared Components (Locked Active Tab: POS) -->
+<nav aria-label="POS Navigation Shell" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-space-xs bg-surface shadow-sm border-t border-outline-variant max-w-md mx-auto right-0">
+<!-- Item 1: POS (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-space-sm py-space-xs active:scale-95 transition-transform duration-150" href="#pos">
+<span class="material-symbols-outlined" data-icon="point_of_sale" style="font-variation-settings: 'FILL' 1;">point_of_sale</span>
+<span class="font-label-sm text-label-sm font-bold">POS</span>
+</a>
+<!-- Item 2: KDS Live -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface px-space-sm py-space-xs active:scale-95 transition-transform duration-150" href="#kds">
+<span class="material-symbols-outlined" data-icon="soup_kitchen">soup_kitchen</span>
+<span class="font-label-sm text-label-sm">KDS Live</span>
+</a>
+<!-- Item 3: Menu -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface px-space-sm py-space-xs active:scale-95 transition-transform duration-150" href="#menu">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-sm text-label-sm">Menu</span>
+</a>
+<!-- Item 4: Billing -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface px-space-sm py-space-xs active:scale-95 transition-transform duration-150" href="#billing">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-sm text-label-sm">Billing</span>
+</a>
+<!-- Item 5: Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface px-space-sm py-space-xs active:scale-95 transition-transform duration-150" href="#analytics">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Interactive JavaScript logic for Search, Category Filtering, Steppers and Drawer -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Tax Breakdown Drawer
+      const toggleBtn = document.getElementById('toggleBreakdownBtn');
+      const drawer = document.getElementById('breakdownDrawer');
+      const chevron = document.getElementById('drawerChevron');
+      
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = drawer.classList.contains('hidden');
+        if (isHidden) {
+          drawer.classList.remove('hidden');
+          chevron.textContent = 'expand_more';
+        } else {
+          drawer.classList.add('hidden');
+          chevron.textContent = 'expand_less';
+        }
+      });
+
+      // Filter Chips
+      const chips = document.querySelectorAll('.category-chip');
+      const items = document.querySelectorAll('.food-item');
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            c.classList.add('bg-surface-container', 'text-on-surface-variant');
+          });
+          chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+          chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+          const category = chip.getAttribute('data-category');
+          items.forEach(item => {
+            if (category === 'All' || item.getAttribute('data-category') === category) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Realtime Dish Search
+      const searchInput = document.getElementById('menuSearch');
+      searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase().trim();
+        items.forEach(item => {
+          const name = item.getAttribute('data-name').toLowerCase();
+          if (name.includes(term)) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+
+      // Stepper Interaction (+ / -)
+      document.querySelectorAll('.qty-btn.increment').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const countSpan = btn.parentElement.querySelector('.qty-count');
+          let val = parseInt(countSpan.textContent, 10);
+          countSpan.textContent = val + 1;
+        });
+      });
+
+      document.querySelectorAll('.qty-btn.decrement').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const countSpan = btn.parentElement.querySelector('.qty-count');
+          let val = parseInt(countSpan.textContent, 10);
+          if (val > 1) {
+            countSpan.textContent = val - 1;
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KitchenSync POS - Billing &amp; Payment</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-background": "#131b2e",
+            "secondary": "#545f73",
+            "on-secondary-container": "#586377",
+            "on-surface": "#131b2e",
+            "primary": "#a33900",
+            "tertiary": "#825100",
+            "secondary-container": "#d5e0f8",
+            "surface-container-highest": "#dae2fd",
+            "on-primary-fixed": "#370e00",
+            "error-container": "#ffdad6",
+            "primary-container": "#cc4900",
+            "on-primary-container": "#fffbff",
+            "primary-fixed": "#ffdbce",
+            "surface-container-low": "#f2f3ff",
+            "on-tertiary-container": "#fffbff",
+            "secondary-fixed": "#d8e3fb",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#2a1700",
+            "surface-bright": "#faf8ff",
+            "surface": "#faf8ff",
+            "outline-variant": "#e2bfb2",
+            "on-secondary-fixed": "#111c2d",
+            "on-primary-fixed-variant": "#7f2b00",
+            "inverse-surface": "#283044",
+            "background": "#faf8ff",
+            "outline": "#8e7166",
+            "on-secondary-fixed-variant": "#3c475a",
+            "surface-variant": "#dae2fd",
+            "surface-dim": "#d2d9f4",
+            "inverse-on-surface": "#eef0ff",
+            "inverse-primary": "#ffb599",
+            "primary-fixed-dim": "#ffb599",
+            "surface-container-high": "#e2e7ff",
+            "on-surface-variant": "#5a4138",
+            "on-error-container": "#93000a",
+            "surface-tint": "#a73a00",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#653e00",
+            "secondary-fixed-dim": "#bcc7de",
+            "tertiary-fixed": "#ffddb8",
+            "surface-container": "#eaedff",
+            "tertiary-container": "#a36700",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "2rem",
+            "gutter-tablet": "1.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin-tablet": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "body-md": ["Work Sans"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "title-sm": ["Work Sans"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "title-md": ["Work Sans"],
+            "body-lg": ["Work Sans"],
+            "display-lg": ["Space Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "body-sm": ["Work Sans"],
+            "label-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+            "display-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "title-sm": ["16px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "600"}],
+            "headline-lg-mobile": ["26px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "title-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+            "display-lg": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+            "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+            "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .receipt-perforation {
+      background-image: radial-gradient(circle at 10px, transparent 0, transparent 4px, #ffffff 4.5px);
+      background-size: 16px 10px;
+    }
+    .perforated-edge {
+      background: radial-gradient(circle, transparent, transparent 50%, #ffffff 50%, #ffffff 100%);
+      background-size: 12px 12px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased font-body-md min-h-screen flex flex-col justify-between selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TOP APP BAR (Shared Component Anchor) -->
+<header class="sticky top-0 z-40 bg-surface shadow-sm border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-space-md py-space-sm">
+<div class="flex items-center space-x-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-headline-sm text-label-md font-bold" title="Active shift manager badge profile avatar">
+          AL
+        </div>
+<div>
+<div class="flex items-center space-x-space-xs">
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface tracking-tight">KitchenSync POS</span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-label-sm font-label-sm px-1.5 py-0.5 rounded uppercase tracking-wider">ROMS v2.4</span>
+</div>
+<div class="flex items-center space-x-2 text-body-sm text-on-surface-variant font-body-sm">
+<span>Cashier: Alex (Staff)</span>
+<span>•</span>
+<span class="text-primary font-medium">Terminal #02</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-space-xs">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors active:scale-95 duration-150 text-on-surface" title="KDS Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+<!-- Sub-header operational context ribbon -->
+<div class="bg-surface-container-low px-space-md py-space-xs flex items-center justify-between border-t border-outline-variant/40">
+<div class="flex items-center space-x-space-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-headline-sm text-label-md font-bold">Table T-04</span>
+<span class="text-body-sm text-secondary font-body-sm flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block mr-1"></span> Dine-In
+        </span>
+</div>
+<div class="flex items-center space-x-space-sm">
+<span class="bg-primary text-on-primary font-headline-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">Order #1042</span>
+<span class="text-body-sm text-secondary font-body-sm">KOT: 14:22</span>
+</div>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT CANVAS -->
+<main class="flex-1 overflow-y-auto px-space-md py-space-md space-y-space-md pb-28">
+<!-- Title & Quick Operations Banner -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Billing &amp; Payment</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Review itemized bill, apply settlement &amp; tender</p>
+</div>
+<div class="flex items-center space-x-space-xs">
+<button class="px-space-sm py-1.5 bg-surface border border-outline-variant rounded-xl text-label-md font-label-md text-on-surface flex items-center space-x-1 active:scale-95 duration-150 shadow-sm" title="Split Bill Modal">
+<span class="material-symbols-outlined text-sm" data-icon="call_split">call_split</span>
+<span>Split Bill</span>
+</button>
+<button class="px-space-sm py-1.5 bg-surface border border-outline-variant rounded-xl text-label-md font-label-md text-primary flex items-center space-x-1 active:scale-95 duration-150 shadow-sm" title="Apply Discount">
+<span class="material-symbols-outlined text-sm" data-icon="percent">percent</span>
+<span>Discount</span>
+</button>
+</div>
+</div>
+<!-- DIGITAL RECEIPT CARD (Thermal Perforated Stylized Sheet) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<!-- Thermal Top Notch Bar -->
+<div class="h-2 bg-primary w-full"></div>
+<div class="p-space-md">
+<!-- Store Header Details -->
+<div class="text-center pb-space-sm border-b border-outline-variant border-dashed">
+<h2 class="font-headline-sm text-title-md font-bold text-on-surface tracking-tight">KitchenSync Bistro &amp; Bar</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plot 42, Culinary Hub, Indiranagar, Bengaluru</p>
+<div class="flex items-center justify-center space-x-2 mt-1">
+<span class="font-body-sm text-body-sm font-medium text-secondary">GSTIN: 29AABCS1429B1ZB</span>
+<span>•</span>
+<span class="font-body-sm text-body-sm text-secondary">FSSAI: 1122033400192</span>
+</div>
+<div class="flex justify-between items-center mt-2 pt-2 border-t border-outline-variant/30 text-body-sm text-on-surface-variant">
+<span>Date: 24 Oct 2024, 14:38</span>
+<span>Cashier: Alex</span>
+</div>
+</div>
+<!-- Order Itemization Table -->
+<div class="pt-space-sm">
+<table class="w-full text-left font-body-sm">
+<thead>
+<tr class="border-b border-outline-variant/60 text-secondary text-label-sm font-label-sm uppercase tracking-wider">
+<th class="py-1">Item Description</th>
+<th class="py-1 text-center">Qty</th>
+<th class="py-1 text-right">Rate</th>
+<th class="py-1 text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/60">
+<!-- Item 1 -->
+<tr class="group">
+<td class="py-2.5">
+<div class="font-title-sm text-body-md text-on-surface font-semibold">Paneer Tikka</div>
+<div class="text-label-sm text-primary font-label-sm">Spice Level: Medium, Mint Chutney</div>
+</td>
+<td class="py-2.5 text-center font-medium">1</td>
+<td class="py-2.5 text-right font-medium text-secondary">₹240.00</td>
+<td class="py-2.5 text-right font-headline-sm font-bold text-on-surface">₹240.00</td>
+</tr>
+<!-- Item 2 -->
+<tr class="group">
+<td class="py-2.5">
+<div class="font-title-sm text-body-md text-on-surface font-semibold">Butter Chicken</div>
+<div class="text-label-sm text-primary font-label-sm">Boneless, Rich Tomato Makhani</div>
+</td>
+<td class="py-2.5 text-center font-medium">1</td>
+<td class="py-2.5 text-right font-medium text-secondary">₹380.00</td>
+<td class="py-2.5 text-right font-headline-sm font-bold text-on-surface">₹380.00</td>
+</tr>
+<!-- Item 3 -->
+<tr class="group">
+<td class="py-2.5">
+<div class="font-title-sm text-body-md text-on-surface font-semibold">Garlic Naan</div>
+<div class="text-label-sm text-secondary font-label-sm">Clay Oven Tandoori Crisp</div>
+</td>
+<td class="py-2.5 text-center font-medium">1</td>
+<td class="py-2.5 text-right font-medium text-secondary">₹60.00</td>
+<td class="py-2.5 text-right font-headline-sm font-bold text-on-surface">₹60.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Perforation Divider Line Visual -->
+<div class="relative my-space-md">
+<div class="border-t-2 border-dashed border-outline-variant"></div>
+<div class="absolute -left-6 -top-2 w-4 h-4 rounded-full bg-background border-r border-outline-variant"></div>
+<div class="absolute -right-6 -top-2 w-4 h-4 rounded-full bg-background border-l border-outline-variant"></div>
+</div>
+<!-- Tax & Subtotal Breakdown -->
+<div class="space-y-1.5 text-body-md">
+<div class="flex justify-between text-secondary">
+<span>Subtotal (3 items)</span>
+<span class="font-headline-sm text-body-md font-semibold text-on-surface">₹680.00</span>
+</div>
+<div class="flex justify-between text-secondary text-body-sm">
+<span class="flex items-center">
+              CGST @ 2.5%
+              <span class="text-label-sm font-label-sm bg-surface-container px-1 rounded ml-1 text-on-surface">Tax</span>
+</span>
+<span>₹17.00</span>
+</div>
+<div class="flex justify-between text-secondary text-body-sm">
+<span class="flex items-center">
+              SGST @ 2.5%
+              <span class="text-label-sm font-label-sm bg-surface-container px-1 rounded ml-1 text-on-surface">Tax</span>
+</span>
+<span>₹17.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-medium text-body-sm pt-1 border-t border-surface-container-high">
+<span>Total Taxes (GST 5.0%)</span>
+<span>₹34.00</span>
+</div>
+<div class="flex justify-between text-secondary text-body-sm">
+<span>Round off / Service Charge</span>
+<span>₹0.00</span>
+</div>
+<!-- Net Payable High-Contrast Box -->
+<div class="mt-3 p-space-sm bg-primary-fixed/40 border border-outline-variant rounded-lg flex items-center justify-between">
+<div>
+<span class="text-label-md font-label-md text-on-primary-fixed font-bold uppercase tracking-wider block">Net Payable Grand Total</span>
+<span class="text-body-sm text-on-primary-fixed-variant">Includes all state &amp; central taxes</span>
+</div>
+<div class="text-right">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary tracking-tight">₹714.00</span>
+</div>
+</div>
+</div>
+<!-- Fast Export & Communication Options -->
+<div class="mt-space-md pt-space-sm border-t border-outline-variant flex items-center justify-around text-secondary">
+<button class="flex flex-col items-center hover:text-primary transition-colors active:scale-95 duration-150 p-1" title="Print KOT / Bill">
+<span class="material-symbols-outlined text-lg" data-icon="print">print</span>
+<span class="text-label-sm font-label-sm mt-0.5">Print KOT</span>
+</button>
+<div class="h-6 w-px bg-outline-variant"></div>
+<button class="flex flex-col items-center hover:text-primary transition-colors active:scale-95 duration-150 p-1" title="SMS / WhatsApp Receipt">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+<span class="text-label-sm font-label-sm mt-0.5">WhatsApp</span>
+</button>
+<div class="h-6 w-px bg-outline-variant"></div>
+<button class="flex flex-col items-center hover:text-primary transition-colors active:scale-95 duration-150 p-1" title="Email Receipt">
+<span class="material-symbols-outlined text-lg" data-icon="mail">mail</span>
+<span class="text-label-sm font-label-sm mt-0.5">Email Bill</span>
+</button>
+</div>
+</div>
+</section>
+<!-- PAYMENT INTERFACE ACCORDION / TENDER SELECTION -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="font-headline-sm text-title-sm font-bold text-on-surface flex items-center">
+<span class="material-symbols-outlined text-primary mr-1" data-icon="payments">payments</span>
+          Payment Method
+        </h3>
+<span class="text-label-sm font-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded">Select 1 of 3</span>
+</div>
+<!-- Payment Mode Tabs (Tactile Utilitarian Selector) -->
+<div class="grid grid-cols-3 gap-space-xs bg-surface-container-low p-1 rounded-xl border border-outline-variant/60" id="payment-tabs">
+<button class="py-2.5 px-2 rounded-lg font-headline-sm text-label-md font-bold flex flex-col items-center justify-center transition-all bg-surface-container-lowest text-primary shadow-sm border border-outline-variant" id="tab-cash" onclick="selectPaymentMode('cash')">
+<span class="material-symbols-outlined text-xl mb-0.5" data-icon="local_atm">local_atm</span>
+<span>Cash</span>
+</button>
+<button class="py-2.5 px-2 rounded-lg font-headline-sm text-label-md font-bold flex flex-col items-center justify-center transition-all text-secondary hover:text-on-surface" id="tab-upi" onclick="selectPaymentMode('upi')">
+<span class="material-symbols-outlined text-xl mb-0.5" data-icon="qr_code_scanner">qr_code_scanner</span>
+<span>UPI / QR</span>
+</button>
+<button class="py-2.5 px-2 rounded-lg font-headline-sm text-label-md font-bold flex flex-col items-center justify-center transition-all text-secondary hover:text-on-surface" id="tab-card" onclick="selectPaymentMode('card')">
+<span class="material-symbols-outlined text-xl mb-0.5" data-icon="credit_card">credit_card</span>
+<span>Card / POS</span>
+</button>
+</div>
+<!-- DYNAMIC TAB PANELS -->
+<!-- Mode 1: CASH TENDER CALCULATOR (Default Active) -->
+<div class="mt-space-md space-y-space-sm" id="panel-cash">
+<div class="flex items-center justify-between">
+<label class="text-label-md font-label-md text-on-surface-variant">Quick Tender Values:</label>
+<span class="text-body-sm text-secondary">Payable: <strong class="text-on-surface">₹714.00</strong></span>
+</div>
+<!-- Quick denomination pill buttons (Ergonomic 48px touch targets) -->
+<div class="grid grid-cols-4 gap-space-xs">
+<button class="h-12 rounded-lg border border-outline-variant bg-surface-bright font-headline-sm text-title-sm font-bold text-on-surface hover:border-primary active:scale-95 duration-150 flex flex-col items-center justify-center" onclick="setTenderAmount(714)">
+<span>₹714</span>
+<span class="text-[9px] font-normal text-primary">Exact</span>
+</button>
+<button class="h-12 rounded-lg border border-outline-variant bg-surface-bright font-headline-sm text-title-sm font-bold text-on-surface hover:border-primary active:scale-95 duration-150 flex flex-col items-center justify-center" onclick="setTenderAmount(750)">
+<span>₹750</span>
+<span class="text-[9px] font-normal text-secondary">+₹36</span>
+</button>
+<button class="h-12 rounded-lg border border-outline-variant bg-surface-bright font-headline-sm text-title-sm font-bold text-on-surface hover:border-primary active:scale-95 duration-150 flex flex-col items-center justify-center" onclick="setTenderAmount(800)">
+<span>₹800</span>
+<span class="text-[9px] font-normal text-secondary">+₹86</span>
+</button>
+<button class="h-12 rounded-lg border border-outline-variant bg-surface-bright font-headline-sm text-title-sm font-bold text-on-surface hover:border-primary active:scale-95 duration-150 flex flex-col items-center justify-center" onclick="setTenderAmount(1000)">
+<span>₹1000</span>
+<span class="text-[9px] font-normal text-secondary">+₹286</span>
+</button>
+</div>
+<!-- Manual Tender Input + Change calculation card -->
+<div class="bg-surface-container-low p-space-sm rounded-xl border border-outline-variant mt-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex-1">
+<label class="block text-label-sm font-label-sm text-secondary uppercase tracking-wider mb-1">Cash Tendered (₹)</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 font-headline-sm text-body-lg text-secondary">₹</span>
+<input class="w-full pl-7 pr-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-headline-sm text-title-md font-bold text-on-surface focus:outline-none focus:border-primary" id="tendered-input" oninput="updateChangeCalculation()" type="number" value="1000"/>
+</div>
+</div>
+<div class="flex-1 text-right pl-space-sm border-l border-outline-variant/60">
+<span class="block text-label-sm font-label-sm text-secondary uppercase tracking-wider mb-1">Change Due</span>
+<div class="font-headline-sm text-headline-md font-bold text-primary" id="change-display">
+                ₹286.00
+              </div>
+<span class="text-[11px] text-secondary">Return to guest</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mode 2: UPI / QR SCANNER (Hidden by default) -->
+<div class="mt-space-md hidden space-y-space-sm" id="panel-upi">
+<div class="bg-surface-bright p-space-md rounded-xl border border-outline-variant flex flex-col items-center text-center">
+<!-- Dynamic QR Graphic Frame -->
+<div class="w-48 h-48 bg-white border-2 border-dashed border-outline-variant rounded-xl p-3 flex flex-col items-center justify-center shadow-inner relative group">
+<div class="w-full h-full bg-surface-container-low rounded-lg p-2 flex flex-col items-center justify-center">
+<!-- Material Symbol based QR representation -->
+<span class="material-symbols-outlined text-7xl text-on-surface mb-1" data-icon="qr_code_2">qr_code_2</span>
+<span class="text-label-sm font-label-sm font-bold text-primary uppercase">Scan to Pay ₹714.00</span>
+</div>
+<div class="absolute inset-x-0 bottom-1 flex justify-center">
+<span class="bg-primary text-on-primary text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Dynamic POS QR</span>
+</div>
+</div>
+<div class="mt-space-sm space-y-1">
+<div class="font-headline-sm text-title-sm font-bold text-on-surface">VPA: restaurant@oksbi</div>
+<p class="font-body-sm text-body-sm text-secondary">Instant settlement verification via ROMS UPI Webhook</p>
+</div>
+<div class="flex items-center space-x-2 mt-space-sm text-label-sm font-label-sm text-secondary">
+<span class="flex items-center"><span class="w-2 h-2 rounded-full bg-green-600 inline-block mr-1"></span> GPay</span>
+<span>•</span>
+<span>PhonePe</span>
+<span>•</span>
+<span>Paytm</span>
+<span>•</span>
+<span>BHIM</span>
+</div>
+</div>
+</div>
+<!-- Mode 3: CARD / POS MACHINE (Hidden by default) -->
+<div class="mt-space-md hidden space-y-space-sm" id="panel-card">
+<div class="bg-surface-container-low p-space-md rounded-xl border border-outline-variant text-center space-y-space-sm">
+<div class="w-16 h-16 bg-surface-container-highest rounded-full flex items-center justify-center mx-auto text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="contactless">contactless</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-title-sm font-bold text-on-surface">Swipe or Tap Card on Terminal T2</h4>
+<p class="font-body-sm text-body-sm text-secondary">Waiting for response from PineLabs / EDC Machine...</p>
+</div>
+<div class="flex justify-center space-x-2">
+<span class="px-2 py-1 bg-surface-container-lowest border border-outline-variant rounded font-headline-sm text-label-sm font-bold">VISA</span>
+<span class="px-2 py-1 bg-surface-container-lowest border border-outline-variant rounded font-headline-sm text-label-sm font-bold">Mastercard</span>
+<span class="px-2 py-1 bg-surface-container-lowest border border-outline-variant rounded font-headline-sm text-label-sm font-bold">RuPay</span>
+</div>
+<div class="p-2 bg-surface-container-lowest rounded-lg border border-outline-variant/80 text-body-sm text-secondary flex items-center justify-between">
+<span>Terminal Status:</span>
+<span class="text-primary font-bold flex items-center">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse mr-1.5"></span> Ready for Card Insert
+            </span>
+</div>
+</div>
+</div>
+</section>
+<!-- AUDIT & SPECIAL INSTRUCTIONS -->
+<section class="bg-surface-container-low rounded-xl border border-outline-variant/60 p-space-sm flex items-center justify-between">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary" data-icon="receipt_long">receipt_long</span>
+<div>
+<span class="font-headline-sm text-label-md font-bold text-on-surface block">KOT Master Record</span>
+<span class="text-body-sm text-secondary">Kitchen token synced with Chef display</span>
+</div>
+</div>
+<span class="text-label-sm font-label-sm bg-surface-container-highest text-on-surface px-2 py-1 rounded font-bold">
+        ALL ITEMS SERVED
+      </span>
+</section>
+<!-- PRIMARY BILLING ACTION BUTTON -->
+<div class="pt-2">
+<button class="w-full h-14 bg-primary text-on-primary hover:bg-primary-container active:scale-[0.98] transition-all duration-150 rounded-xl shadow-md flex items-center justify-center space-x-2 font-headline-sm text-title-md font-bold" onclick="simulateSuccessfulPayment()">
+<span class="material-symbols-outlined text-2xl" data-icon="check_circle">check_circle</span>
+<span>Confirm Payment &amp; Print Receipt (₹714.00)</span>
+</button>
+<div class="flex justify-between items-center mt-2 px-1 text-label-sm font-label-sm text-secondary">
+<span>Table T-04 will auto-reset to Vacant</span>
+<button class="text-primary hover:underline font-bold" onclick="alert('Voiding bill requires Manager PIN.')">Void Bill</button>
+</div>
+</div>
+</main>
+<!-- BOTTOM NAVBAR (Shared Component Blueprint Anchor with 'Billing' Active) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-xs py-space-xs bg-surface shadow-sm border-t border-outline-variant">
+<!-- Item 1: POS -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-space-sm py-space-xs hover:bg-surface-container hover:text-on-surface active:scale-95 transition-transform duration-150" href="#" title="Point of Sale">
+<span class="material-symbols-outlined text-2xl" data-icon="point_of_sale">point_of_sale</span>
+<span class="text-label-sm font-label-sm mt-0.5">POS</span>
+</a>
+<!-- Item 2: KDS Live -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-space-sm py-space-xs hover:bg-surface-container hover:text-on-surface active:scale-95 transition-transform duration-150" href="#" title="Kitchen Display System">
+<span class="material-symbols-outlined text-2xl" data-icon="soup_kitchen">soup_kitchen</span>
+<span class="text-label-sm font-label-sm mt-0.5">KDS Live</span>
+</a>
+<!-- Item 3: Menu -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-space-sm py-space-xs hover:bg-surface-container hover:text-on-surface active:scale-95 transition-transform duration-150" href="#" title="Menu Inventory">
+<span class="material-symbols-outlined text-2xl" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="text-label-sm font-label-sm mt-0.5">Menu</span>
+</a>
+<!-- Item 4: Billing (ACTIVE TAB AS DEFINED IN SHARED SPEC) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-space-sm py-space-xs active:scale-95 transition-transform duration-150 shadow-sm" href="#" title="Billing &amp; Settlement">
+<span class="material-symbols-outlined text-2xl" data-icon="receipt_long">receipt_long</span>
+<span class="text-label-sm font-label-sm mt-0.5 font-bold">Billing</span>
+</a>
+<!-- Item 5: Analytics -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-space-sm py-space-xs hover:bg-surface-container hover:text-on-surface active:scale-95 transition-transform duration-150" href="#" title="Analytics &amp; Reports">
+<span class="material-symbols-outlined text-2xl" data-icon="analytics">analytics</span>
+<span class="text-label-sm font-label-sm mt-0.5">Analytics</span>
+</a>
+</nav>
+<!-- Interactive JavaScript for Tab Switching and Quick Change Tenders -->
+<script>
+    function selectPaymentMode(mode) {
+      // Panels
+      const panels = ['cash', 'upi', 'card'];
+      panels.forEach(p => {
+        const panelEl = document.getElementById('panel-' + p);
+        const tabEl = document.getElementById('tab-' + p);
+        if (p === mode) {
+          panelEl.classList.remove('hidden');
+          tabEl.className = 'py-2.5 px-2 rounded-lg font-headline-sm text-label-md font-bold flex flex-col items-center justify-center transition-all bg-surface-container-lowest text-primary shadow-sm border border-outline-variant';
+        } else {
+          panelEl.classList.add('hidden');
+          tabEl.className = 'py-2.5 px-2 rounded-lg font-headline-sm text-label-md font-bold flex flex-col items-center justify-center transition-all text-secondary hover:text-on-surface';
+        }
+      });
+    }
+
+    function setTenderAmount(amount) {
+      const input = document.getElementById('tendered-input');
+      input.value = amount;
+      updateChangeCalculation();
+    }
+
+    function updateChangeCalculation() {
+      const netTotal = 714.00;
+      const input = document.getElementById('tendered-input');
+      const changeDisplay = document.getElementById('change-display');
+      let tendered = parseFloat(input.value) || 0;
+      let change = tendered - netTotal;
+      if (change < 0) {
+        changeDisplay.innerText = "Short: ₹" + Math.abs(change).toFixed(2);
+        changeDisplay.classList.add('text-error');
+        changeDisplay.classList.remove('text-primary');
+      } else {
+        changeDisplay.innerText = "₹" + change.toFixed(2);
+        changeDisplay.classList.remove('text-error');
+        changeDisplay.classList.add('text-primary');
+      }
+    }
+
+    function simulateSuccessfulPayment() {
+      alert("Payment Successful!\n• Order #1042 Settled: ₹714.00\n• Receipt Dispatched to Thermal Printer #1\n• Table T-04 Released.");
+    }
+  </script>
+</body></html>
